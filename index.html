@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="ArtMebel — Toshkentda oshxona va yashash xonasi mebellarini buyurtma asosida yasash. Arzon narx, yuqori sifat, tez yetkazish."/>
+  <meta name="keywords" content="mebel toshkent, oshxona mebel, buyurtma mebel, shkaf, stol stul, mebel narxi toshkent"/>
+  <title>ArtMebel — Buyurtma Mebel | Toshkent</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:     #f7f4ef;
+      --white:  #ffffff;
+      --dark:   #1c1710;
+      --mid:    #3a3020;
+      --muted:  #8a7d6a;
+      --border: #e4ddd0;
+      --warm:   #ede7db;
+      --orange: #d4622a;
+      --lorange:#f5ddd0;
+      --wood:   #a0622a;
+      --lwood:  #c8a060;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Outfit', sans-serif; background: var(--bg); color: var(--dark); overflow-x: hidden; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      height: 64px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6vw;
+      background: rgba(247,244,239,0.97); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: var(--dark); letter-spacing: -0.5px; }
+    .logo span { color: var(--orange); }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a { font-size: 13px; font-weight: 500; color: var(--muted); text-decoration: none; cursor: pointer; transition: color .2s; }
+    .nav-links a:hover { color: var(--dark); }
+    .nav-cta { background: var(--dark); color: #fff; font-size: 13px; font-weight: 600; padding: 10px 26px; border-radius: 6px; text-decoration: none; transition: background .2s; }
+    .nav-cta:hover { background: var(--orange); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh; padding-top: 64px;
+      display: grid; grid-template-columns: 1.1fr 0.9fr;
+      background: var(--bg); overflow: hidden;
+    }
+    .hero-left {
+      padding: 80px 5vw 80px 8vw;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--lorange); border: 1px solid rgba(212,98,42,0.2);
+      color: var(--orange); font-size: 11px; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: 7px 16px; border-radius: 999px; margin-bottom: 28px;
+      width: fit-content; animation: fadeUp .6s ease both;
+    }
+    .badge-dot { width: 6px; height: 6px; background: var(--orange); border-radius: 50%; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+    .hero-h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(46px, 5.5vw, 84px);
+      font-weight: 800; line-height: .95;
+      letter-spacing: -2px; color: var(--dark);
+      margin-bottom: 24px;
+      animation: fadeUp .7s .1s ease both;
+    }
+    .hero-h1 mark { background: none; color: var(--orange); }
+    .hero-p {
+      font-size: 16px; line-height: 1.75; color: var(--muted);
+      max-width: 440px; margin-bottom: 44px;
+      animation: fadeUp .8s .2s ease both;
+    }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 56px; animation: fadeUp .9s .3s ease both; }
+    .btn-orange { background: var(--orange); color: #fff; font-weight: 700; font-size: 14px; padding: 15px 40px; border-radius: 8px; text-decoration: none; cursor: pointer; transition: opacity .2s; }
+    .btn-orange:hover { opacity: .87; }
+    .btn-line { border: 1.5px solid var(--border); color: var(--dark); font-weight: 600; font-size: 14px; padding: 15px 40px; border-radius: 8px; text-decoration: none; cursor: pointer; background: var(--white); transition: border-color .2s; }
+    .btn-line:hover { border-color: var(--dark); }
+
+    .hero-stats { display: flex; gap: 36px; flex-wrap: wrap; animation: fadeUp 1s .4s ease both; }
+    .hs { }
+    .hs-n { font-family: 'Syne', sans-serif; font-size: 36px; font-weight: 800; color: var(--dark); letter-spacing: -1px; }
+    .hs-l { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .hero-right {
+      background: var(--warm);
+      display: grid; grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr; gap: 3px;
+      padding: 3px;
+    }
+    .hp {
+      background: var(--white); display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 8px;
+      padding: 28px; cursor: pointer; transition: background .2s;
+    }
+    .hp:hover { background: var(--lorange); }
+    .hp:nth-child(2), .hp:nth-child(4) { background: var(--warm); }
+    .hp:nth-child(2):hover, .hp:nth-child(4):hover { background: var(--lorange); }
+    .hp-icon { font-size: 36px; }
+    .hp-name { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: var(--dark); }
+    .hp-count { font-size: 12px; color: var(--muted); }
+
+    /* ── TRUST ── */
+    .trust {
+      background: var(--dark); padding: 18px 6vw;
+      display: flex; gap: 32px; align-items: center; justify-content: center; flex-wrap: wrap;
+    }
+    .trust-item { display: flex; align-items: center; gap: 10px; font-size: 13px; color: rgba(255,255,255,0.5); }
+    .trust-item strong { color: #fff; }
+
+    /* ── SECTION ── */
+    .sec { padding: 88px 7vw; }
+    .sec-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--orange); margin-bottom: 12px; }
+    .sec-h { font-family: 'Syne', sans-serif; font-size: clamp(32px, 4vw, 54px); font-weight: 800; letter-spacing: -1.5px; line-height: 1.0; margin-bottom: 16px; }
+    .sec-p { font-size: 15px; color: var(--muted); line-height: 1.8; max-width: 500px; }
+
+    /* ── KATALOG ── */
+    #katalog { background: var(--white); }
+    .kat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 52px; }
+    .kat-card {
+      border-radius: 12px; overflow: hidden; border: 1.5px solid var(--border);
+      transition: transform .3s, box-shadow .3s; cursor: pointer;
+    }
+    .kat-card:hover { transform: translateY(-6px); box-shadow: 0 16px 44px rgba(28,23,16,.1); }
+    .kat-img {
+      height: 180px; display: flex; align-items: center; justify-content: center;
+      font-size: 56px; position: relative;
+    }
+    .ki1{background:#fef3e8} .ki2{background:#e8f3f0} .ki3{background:#eef0f8} .ki4{background:#f3ece8}
+    .ki5{background:#f0f8e8} .ki6{background:#f8eef0} .ki7{background:#fef3e8} .ki8{background:#e8eef8}
+    .kat-badge {
+      position: absolute; top: 10px; right: 10px;
+      font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 999px;
+    }
+    .kb-hot { background: var(--orange); color: #fff; }
+    .kb-new { background: #16a34a; color: #fff; }
+    .kb-top { background: var(--wood); color: #fff; }
+    .kat-body { padding: 16px 16px 20px; }
+    .kat-name { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; margin-bottom: 5px; }
+    .kat-desc { font-size: 12px; color: var(--muted); line-height: 1.55; margin-bottom: 12px; }
+    .kat-foot { display: flex; align-items: center; justify-content: space-between; }
+    .kat-price { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 800; color: var(--orange); }
+    .kat-from { font-size: 10px; color: var(--muted); display: block; }
+
+    /* ── JARAYON ── */
+    #jarayon { background: var(--bg); }
+    .jarayon-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-top: 52px; position: relative; }
+    .jarayon-grid::before { content:''; position:absolute; top:28px; left:10%; right:10%; height:1px; background:var(--border); z-index:0; }
+    .jstep { text-align: center; padding: 0 12px; position: relative; z-index: 1; }
+    .jdot {
+      width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 18px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 800;
+      border: 2px solid var(--border); background: var(--white);
+      transition: all .3s;
+    }
+    .jstep:hover .jdot { background: var(--orange); color: #fff; border-color: var(--orange); }
+    .js1 .jdot{color:var(--orange);border-color:var(--orange)}
+    .js2 .jdot{color:var(--wood);border-color:var(--wood)}
+    .js3 .jdot{color:#16a34a;border-color:#16a34a}
+    .js4 .jdot{color:#2563eb;border-color:#2563eb}
+    .js5 .jdot{color:var(--orange);border-color:var(--orange)}
+    .jstep h4 { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; margin-bottom: 7px; }
+    .jstep p  { font-size: 11.5px; color: var(--muted); line-height: 1.6; }
+
+    /* ── NIMA UCHUN BIZ ── */
+    #sabab { background: var(--dark); }
+    .sabab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .sabab-left .sec-h { color: #fff; }
+    .sabab-left .sec-p { color: rgba(255,255,255,.4); margin-bottom: 48px; }
+    .sabab-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .sn-card {
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+      border-radius: 10px; padding: 28px 24px;
+    }
+    .sn-num { font-family: 'Syne', sans-serif; font-size: 40px; font-weight: 800; color: var(--orange); line-height: 1; margin-bottom: 6px; }
+    .sn-lbl { font-size: 13px; color: rgba(255,255,255,.4); }
+    .sabab-right { display: flex; flex-direction: column; gap: 14px; }
+    .sr-item {
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07);
+      border-radius: 10px; padding: 22px 24px;
+      display: flex; align-items: flex-start; gap: 16px;
+      transition: background .2s, border-color .2s;
+    }
+    .sr-item:hover { background: rgba(212,98,42,.08); border-color: rgba(212,98,42,.3); }
+    .sr-icon { font-size: 24px; flex-shrink: 0; }
+    .sr-title { font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+    .sr-desc  { font-size: 13px; color: rgba(255,255,255,.4); line-height: 1.6; }
+
+    /* ── NARXLAR ── */
+    #narxlar { background: var(--white); }
+    .narx-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 52px; }
+    .narx-card {
+      border-radius: 14px; padding: 36px 30px;
+      border: 1.5px solid var(--border);
+      transition: transform .3s, box-shadow .3s; position: relative; overflow: hidden;
+    }
+    .narx-card:hover { transform: translateY(-6px); box-shadow: 0 18px 52px rgba(28,23,16,.09); }
+    .narx-card.featured { background: var(--dark); border-color: var(--dark); }
+    .narx-card.featured::after {
+      content: '⭐ Mashhur'; position: absolute; top: 18px; right: -30px;
+      background: var(--orange); color: #fff; font-size: 9px; font-weight: 700;
+      letter-spacing: 1px; padding: 5px 48px; transform: rotate(45deg);
+    }
+    .nc-tier { font-size: 10px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 18px; }
+    .n1 .nc-tier{color:var(--wood)} .narx-card.featured .nc-tier{color:var(--orange)} .n3 .nc-tier{color:#7c3aed}
+    .nc-price { font-family: 'Syne', sans-serif; font-size: 52px; font-weight: 800; line-height: 1; letter-spacing: -2px; }
+    .n1 .nc-price{color:var(--dark)} .narx-card.featured .nc-price{color:#fff} .n3 .nc-price{color:var(--dark)}
+    .nc-unit { font-size: 14px; font-weight: 400; color: var(--muted); }
+    .narx-card.featured .nc-unit { color: rgba(255,255,255,.4); }
+    .nc-desc { font-size: 13px; color: var(--muted); margin: 10px 0 28px; line-height: 1.6; }
+    .narx-card.featured .nc-desc { color: rgba(255,255,255,.4); }
+    .nc-list { list-style: none; margin-bottom: 32px; }
+    .nc-list li { font-size: 13px; padding: 9px 0; border-bottom: 1px solid rgba(0,0,0,.05); display: flex; gap: 10px; color: var(--muted); line-height: 1.4; }
+    .narx-card.featured .nc-list li { color: rgba(255,255,255,.5); border-bottom-color: rgba(255,255,255,.06); }
+    .nc-check { flex-shrink: 0; }
+    .n1 .nc-check{color:var(--wood)} .narx-card.featured .nc-check{color:var(--orange)} .n3 .nc-check{color:#7c3aed}
+    .nc-btn { display: block; text-align: center; padding: 14px; border-radius: 8px; font-weight: 700; font-size: 13px; text-decoration: none; cursor: pointer; transition: all .2s; }
+    .n1 .nc-btn { background: var(--bg); color: var(--dark); border: 1.5px solid var(--border); }
+    .n1 .nc-btn:hover { border-color: var(--dark); }
+    .narx-card.featured .nc-btn { background: var(--orange); color: #fff; }
+    .narx-card.featured .nc-btn:hover { box-shadow: 0 8px 28px rgba(212,98,42,.4); }
+    .n3 .nc-btn { background: var(--bg); color: var(--dark); border: 1.5px solid var(--border); }
+    .n3 .nc-btn:hover { border-color: #7c3aed; color: #7c3aed; }
+
+    /* ── SHARHLAR ── */
+    #sharhlar { background: var(--bg); }
+    .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 52px; }
+    .rev-card { background: var(--white); border-radius: 12px; padding: 30px 26px; border: 1.5px solid var(--border); transition: transform .3s, box-shadow .3s; }
+    .rev-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(28,23,16,.07); }
+    .rev-stars { font-size: 13px; letter-spacing: 2px; color: var(--orange); margin-bottom: 14px; }
+    .rev-text { font-size: 14px; line-height: 1.7; color: var(--mid); margin-bottom: 18px; font-style: italic; }
+    .rev-name { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; color: var(--dark); }
+    .rev-role { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+    /* ── ALOQA ── */
+    #aloqa { background: var(--orange); padding: 88px 7vw; text-align: center; position: relative; overflow: hidden; }
+    #aloqa::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 50% -20%, rgba(255,255,255,.12) 0%, transparent 60%); }
+    .aloqa-inner { position: relative; z-index: 1; }
+    #aloqa h2 { font-family: 'Syne', sans-serif; font-size: clamp(36px, 5.5vw, 68px); font-weight: 800; color: #fff; letter-spacing: -2px; line-height: .95; margin-bottom: 20px; }
+    #aloqa p { font-size: 16px; color: rgba(255,255,255,.6); max-width: 440px; margin: 0 auto 48px; line-height: 1.7; }
+    .aloqa-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-white { background: #fff; color: var(--orange); font-weight: 800; font-size: 14px; padding: 16px 44px; border-radius: 8px; text-decoration: none; transition: opacity .2s; font-family: 'Outfit', sans-serif; }
+    .btn-white:hover { opacity: .9; }
+    .btn-dark-outline { background: transparent; border: 2px solid rgba(255,255,255,.3); color: #fff; font-weight: 700; font-size: 14px; padding: 16px 44px; border-radius: 8px; text-decoration: none; transition: border-color .2s; font-family: 'Outfit', sans-serif; }
+    .btn-dark-outline:hover { border-color: #fff; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--dark); padding: 44px 7vw; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+    .f-logo { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; color: #fff; }
+    .f-logo span { color: var(--orange); }
+    .f-links { display: flex; gap: 24px; flex-wrap: wrap; }
+    .f-links a { font-size: 12px; color: rgba(255,255,255,.3); text-decoration: none; cursor: pointer; transition: color .2s; }
+    .f-links a:hover { color: #fff; }
+    footer p { font-size: 12px; color: rgba(255,255,255,.2); }
+    .wm { background: #0e0b06; padding: 12px 7vw; text-align: center; }
+    .wm p { font-size: 11px; color: rgba(255,255,255,.15); }
+    .wm a { color: rgba(212,98,42,.5); text-decoration: none; }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+    @media(max-width:1024px){
+      .hero{grid-template-columns:1fr}
+      .hero-right{display:none}
+      .kat-grid{grid-template-columns:repeat(2,1fr)}
+      .jarayon-grid{grid-template-columns:repeat(2,1fr)}
+      .jarayon-grid::before{display:none}
+      .sabab-grid{grid-template-columns:1fr}
+      .narx-grid,.rev-grid{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:640px){
+      .nav-links{display:none}
+      .kat-grid,.narx-grid,.rev-grid{grid-template-columns:1fr}
+      .jarayon-grid{grid-template-columns:1fr 1fr}
+      .sabab-nums{grid-template-columns:1fr 1fr}
+      footer{flex-direction:column;text-align:center}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Art<span>Mebel</span></div>
+  <div class="nav-links">
+    <a onclick="goto('katalog')">Katalog</a>
+    <a onclick="goto('jarayon')">Jarayon</a>
+    <a onclick="goto('narxlar')">Narxlar</a>
+    <a onclick="goto('aloqa')">Aloqa</a>
+  </div>
+  <a href="https://t.me/artmebel_uz" target="_blank" class="nav-cta">✈️ Buyurtma</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge"><span class="badge-dot"></span> Toshkentda #1 buyurtma mebel</div>
+    <h1 class="hero-h1">Oshxona<br/><mark>mebelingiz</mark><br/>bizda!</h1>
+    <p class="hero-p">Oshxona, yashash xonasi va ish xonasi uchun buyurtma asosida mebel yasaymiz. O'lchovga, rangga va uslubga mos — faqat siz uchun.</p>
+    <div class="hero-btns">
+      <span class="btn-orange" onclick="goto('aloqa')">Bepul Maslahat →</span>
+      <span class="btn-line" onclick="goto('katalog')">Katalogni Ko'rish</span>
+    </div>
+    <div class="hero-stats">
+      <div class="hs"><div class="hs-n">500+</div><div class="hs-l">Bajarilgan buyurtma</div></div>
+      <div class="hs"><div class="hs-n">7 yil</div><div class="hs-l">Tajriba</div></div>
+      <div class="hs"><div class="hs-n">10 kun</div><div class="hs-l">O'rtacha muddat</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hp" onclick="goto('katalog')"><div class="hp-icon">🍳</div><div class="hp-name">Oshxona</div><div class="hp-count">50+ model</div></div>
+    <div class="hp" onclick="goto('katalog')"><div class="hp-icon">🛋️</div><div class="hp-name">Yashash xonasi</div><div class="hp-count">40+ model</div></div>
+    <div class="hp" onclick="goto('katalog')"><div class="hp-icon">🚪</div><div class="hp-name">Shkaflar</div><div class="hp-count">60+ model</div></div>
+    <div class="hp" onclick="goto('katalog')"><div class="hp-icon">🪑</div><div class="hp-name">Stol & Stullar</div><div class="hp-count">30+ model</div></div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<div class="trust">
+  <div class="trust-item">✅ <strong>Bepul o'lchov</strong> — uyingizga kelamiz</div>
+  <div class="trust-item">🚚 <strong>Bepul yetkazish</strong> — Toshkent bo'ylab</div>
+  <div class="trust-item">🔧 <strong>Bepul o'rnatish</strong> — ustalarimiz bilan</div>
+  <div class="trust-item">📋 <strong>3 yil kafolat</strong> — barcha mahsulotlarga</div>
+</div>
+
+<!-- KATALOG -->
+<section class="sec" id="katalog">
+  <div class="sec-eyebrow">Katalog</div>
+  <h2 class="sec-h">Mashhur Modellar</h2>
+  <p class="sec-p">Har bir model buyurtmaga qarab o'lcham, rang va material bo'yicha o'zgartiriladi.</p>
+  <div class="kat-grid">
+    <div class="kat-card">
+      <div class="kat-img ki1">🍳<span class="kat-badge kb-hot">🔥 Top</span></div>
+      <div class="kat-body">
+        <div class="kat-name">Klassik Oshxona</div>
+        <div class="kat-desc">Oq va kulrang kombinatsiyada, MDF materialdan, mat tugmalar bilan.</div>
+        <div class="kat-foot">
+          <div class="kat-price">2 500 000 <span class="kat-from">so'mdan</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="kat-card">
+      <div class="kat-img ki2">🌿<span class="kat-badge kb-new">Yangi</span></div>
+      <div class="kat-body">
+        <div class="kat-name">Skandinaviya Uslubi</div>
+        <div class="kat-desc">Yog'och effektli, ochiq ranglar, minimalist dizayn — zamonaviy uylar uchun.</div>
+        <div class="kat-foot">
+          <div class="kat-price">3 200 000 <span class="kat-from">so'mdan</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="kat-card">
+      <div class="kat-img ki3">🖤</div>
+      <div class="kat-body">
+        <div class="kat-name">Zamonaviy Qora</div>
+        <div class="kat-desc">Qora mat yuzali, premium aksessuarlar, stainless steal detallar.</div>
+        <div class="kat-foot">
+          <div class="kat-price">4 800 000 <span class="kat-from">so'mdan</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="kat-card">
+      <div class="kat-img ki4">🏺<span class="kat-badge kb-top">Premium</span></div>
+      <div class="kat-body">
+        <div class="kat-name">Klassik Shkaf</div>
+        <div class="kat-desc">Kupe eshikli, ichki bo'lim qurilmasi, ko'zgu bilan — xonaga mos.</div>
+        <div class="kat-foot">
+          <div class="kat-price">1 800 000 <span class="kat-from">so'mdan</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="kat-card">
+      <div class="kat-img ki5">🛋️</div>
+      <div class="kat-body">
+        <div class="kat-name">Yashash Xonasi</div>
+        <div class="kat-desc">TV stendidan tortib devoriy shkafgacha — butun yashash xonasi komplekti.</div>
+        <div class="kat-foot">
+          <div class="kat-price">5 500 000 <span class="kat-from">so'mdan</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="kat-card">
+      <div class="kat-img ki6">🪑<span class="kat-badge kb-hot">🔥 Mashhur</span></div>
+      <div class="kat-body">
+        <div class="kat-name">Oshxona Stoli</div>
+        <div class="kat-desc">6 kishilik, uzayadigan, ЛДСП va metall oyoqlar bilan — chidamli.</div>
+        <div class="kat-foot">
+          <div class="kat-price">890 000 <span class="kat-from">so'mdan</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="kat-card">
+      <div class="kat-img ki7">💼</div>
+      <div class="kat-body">
+        <div class="kat-name">Ish Xonasi</div>
+        <div class="kat-desc">Ish stoli, javon va kreslo — uy ofisi uchun to'liq to'plam.</div>
+        <div class="kat-foot">
+          <div class="kat-price">2 100 000 <span class="kat-from">so'mdan</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="kat-card">
+      <div class="kat-img ki8">🛏️<span class="kat-badge kb-new">Yangi</span></div>
+      <div class="kat-body">
+        <div class="kat-name">Yotoqxona Komplekti</div>
+        <div class="kat-desc">Karavot, yon stol, kiyim shkafi — bir uslubda, o'lchovga mos.</div>
+        <div class="kat-foot">
+          <div class="kat-price">6 200 000 <span class="kat-from">so'mdan</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JARAYON -->
+<section class="sec" id="jarayon">
+  <div style="text-align:center;margin-bottom:0">
+    <div class="sec-eyebrow">Jarayon</div>
+    <h2 class="sec-h">Qanday Ishlashimiz</h2>
+  </div>
+  <div class="jarayon-grid">
+    <div class="jstep js1"><div class="jdot">1</div><h4>Murojaat</h4><p>Telegram yoki telefon orqali bog'laning, xohishingizni ayting.</p></div>
+    <div class="jstep js2"><div class="jdot">2</div><h4>O'lchov</h4><p>Ustamiz uyingizga kelib bepul o'lchov va maslahat beradi.</p></div>
+    <div class="jstep js3"><div class="jdot">3</div><h4>Dizayn</h4><p>3D loyiha tayyorlaymiz — xohlagan o'zgartirish kiritasiz.</p></div>
+    <div class="jstep js4"><div class="jdot">4</div><h4>Ishlab Chiqish</h4><p>Kelishilgan muddatda zavodda sifatli ishlab chiqaramiz.</p></div>
+    <div class="jstep js5"><div class="jdot">5</div><h4>Yetkazish</h4><p>Bepul yetkazib, o'rnatib, tozalab ketamiz. Siz dam olasiz!</p></div>
+  </div>
+</section>
+
+<!-- SABAB -->
+<section class="sec" id="sabab">
+  <div class="sabab-grid">
+    <div class="sabab-left">
+      <div class="sec-eyebrow">Nega Biz?</div>
+      <h2 class="sec-h">7 yillik<br/>tajriba va<br/>sifat kafolati</h2>
+      <p class="sec-p">Har bir buyurtma — yangi loyiha. Biz standart emas, faqat sizning uyingizga mos mebel yaratamiz.</p>
+      <div class="sabab-nums">
+        <div class="sn-card"><div class="sn-num">500+</div><div class="sn-lbl">Bajarilgan buyurtma</div></div>
+        <div class="sn-card"><div class="sn-num">7 yil</div><div class="sn-lbl">Bozordagi tajriba</div></div>
+        <div class="sn-card"><div class="sn-num">100%</div><div class="sn-lbl">Mijoz qoniqishi</div></div>
+        <div class="sn-card"><div class="sn-num">3 yil</div><div class="sn-lbl">Kafolat muddati</div></div>
+      </div>
+    </div>
+    <div class="sabab-right">
+      <div class="sr-item"><div class="sr-icon">📐</div><div><div class="sr-title">O'lchovga mos</div><div class="sr-desc">Har qanday xona o'lchamiga moslashtiramiz — hech qanday bo'sh joy qolmaydi.</div></div></div>
+      <div class="sr-item"><div class="sr-icon">🎨</div><div><div class="sr-title">Rang tanlash erkinligi</div><div class="sr-desc">500 dan ortiq rang va material — xohlagan kombinatsiyani yaratamiz.</div></div></div>
+      <div class="sr-item"><div class="sr-icon">🔧</div><div><div class="sr-title">Bepul o'rnatish</div><div class="sr-desc">Tajribali ustalarimiz keladi, o'rnatadi, tozalab ketadi.</div></div></div>
+      <div class="sr-item"><div class="sr-icon">💳</div><div><div class="sr-title">Qulay to'lov</div><div class="sr-desc">Bo'lib to'lash imkoniyati — 50% avans, qolganini topshirishda.</div></div></div>
+      <div class="sr-item"><div class="sr-icon">🚚</div><div><div class="sr-title">Bepul yetkazish</div><div class="sr-desc">Toshkent bo'ylab bepul yetkazib beramiz — hech qanday qo'shimcha to'lov yo'q.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- NARXLAR -->
+<section class="sec" id="narxlar">
+  <div class="sec-eyebrow">Narxlar</div>
+  <h2 class="sec-h">Byudjetingizga Mos</h2>
+  <p class="sec-p">Oshxona uchun uchta asosiy paket — narx va sifat muvozanati.</p>
+  <div class="narx-grid">
+    <div class="narx-card n1">
+      <div class="nc-tier">Ekonom</div>
+      <div class="nc-price">2.5M <span class="nc-unit">so'mdan</span></div>
+      <div class="nc-desc">Kichik oshxonalar uchun ideal</div>
+      <ul class="nc-list">
+        <li><span class="nc-check">✦</span>4 metrlik oshxona garnitiri</li>
+        <li><span class="nc-check">✦</span>ЛДСП material</li>
+        <li><span class="nc-check">✦</span>Standart furnitura</li>
+        <li><span class="nc-check">✦</span>10 kun ishlab chiqish</li>
+        <li><span class="nc-check">✦</span>Bepul o'rnatish</li>
+      </ul>
+      <a href="https://t.me/artmebel_uz" target="_blank" class="nc-btn">Buyurtma Berish</a>
+    </div>
+    <div class="narx-card featured">
+      <div class="nc-tier">Optimal</div>
+      <div class="nc-price">4.8M <span class="nc-unit">so'mdan</span></div>
+      <div class="nc-desc">Eng ko'p tanlanadigan paket</div>
+      <ul class="nc-list">
+        <li><span class="nc-check">✦</span>6 metrlik garnitur</li>
+        <li><span class="nc-check">✦</span>MDF + yog'och effekt</li>
+        <li><span class="nc-check">✦</span>Premium furnitura</li>
+        <li><span class="nc-check">✦</span>3D loyiha bepul</li>
+        <li><span class="nc-check">✦</span>Qo'shimcha javonlar</li>
+        <li><span class="nc-check">✦</span>2 yil kafolat</li>
+      </ul>
+      <a href="https://t.me/artmebel_uz" target="_blank" class="nc-btn">Buyurtma Berish</a>
+    </div>
+    <div class="narx-card n3">
+      <div class="nc-tier">Premium</div>
+      <div class="nc-price">9M <span class="nc-unit">so'mdan</span></div>
+      <div class="nc-desc">Hashamatli oshxona uchun</div>
+      <ul class="nc-list">
+        <li><span class="nc-check">✦</span>Cheksiz o'lcham</li>
+        <li><span class="nc-check">✦</span>Tabiiy yog'och</li>
+        <li><span class="nc-check">✦</span>Import furnitura</li>
+        <li><span class="nc-check">✦</span>Dizayner bilan ishlash</li>
+        <li><span class="nc-check">✦</span>3 yil kafolat</li>
+        <li><span class="nc-check">✦</span>VIP xizmat</li>
+      </ul>
+      <a href="https://t.me/artmebel_uz" target="_blank" class="nc-btn">Buyurtma Berish</a>
+    </div>
+  </div>
+</section>
+
+<!-- SHARHLAR -->
+<section class="sec" id="sharhlar">
+  <div class="sec-eyebrow">Sharhlar</div>
+  <h2 class="sec-h">Mijozlar Fikri</h2>
+  <div class="rev-grid">
+    <div class="rev-card">
+      <div class="rev-stars">★★★★★</div>
+      <div class="rev-text">"Oshxonamiz uchun buyurtma berdim — 10 kunda tayyor bo'ldi. Sifati zo'r, ustalar ham juda professional!"</div>
+      <div class="rev-name">Dilnoza Yusupova</div><div class="rev-role">Toshkent, Chilonzor</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-stars">★★★★★</div>
+      <div class="rev-text">"Yangi uyimiz uchun butun mebel buyurtma qildik. Narxi ham qulay, sifati ham a'lo. Tavsiya qilaman!"</div>
+      <div class="rev-name">Jasur Mirzayev</div><div class="rev-role">Toshkent, Yunusobod</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-stars">★★★★★</div>
+      <div class="rev-text">"3D loyihani ko'rsatganda xuddi xohlaganimdek chiqdi. Haqiqiy professional ishchi jamoasi!"</div>
+      <div class="rev-name">Mohinur Rahimova</div><div class="rev-role">Toshkent, Mirzo Ulug'bek</div>
+    </div>
+  </div>
+</section>
+
+<!-- ALOQA -->
+<section id="aloqa">
+  <div class="aloqa-inner">
+    <h2>Bugun Buyurtma<br/>Bering!</h2>
+    <p>Bepul o'lchov va maslahat uchun hoziroq bog'laning. Uyingizga kelamiz!</p>
+    <div class="aloqa-btns">
+      <a href="tel:+998901234567" class="btn-white">📞 +998 90 123 45 67</a>
+      <a href="https://t.me/artmebel_uz" target="_blank" class="btn-dark-outline">✈️ Telegram</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">Art<span>Mebel</span></div>
+  <div class="f-links">
+    <a onclick="goto('katalog')">Katalog</a>
+    <a onclick="goto('jarayon')">Jarayon</a>
+    <a onclick="goto('narxlar')">Narxlar</a>
+    <a onclick="goto('sharhlar')">Sharhlar</a>
+    <a onclick="goto('aloqa')">Aloqa</a>
+  </div>
+  <p>© 2025 ArtMebel</p>
+</footer>
+<div class="wm"><p>Sayt <a href="https://t.me/hawebsolutions1">HA Web Solutions</a> tomonidan yaratilgan</p></div>
+
+<script>
+  function goto(id){ const el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); }
+  const obs=new IntersectionObserver(entries=>{ entries.forEach(e=>{ if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';} }); },{threshold:0.07});
+  document.querySelectorAll('.kat-card,.jstep,.sn-card,.sr-item,.narx-card,.rev-card,.hp').forEach(el=>{ el.style.opacity='0'; el.style.transform='translateY(18px)'; el.style.transition='opacity .5s ease,transform .5s ease'; obs.observe(el); });
+</script>
+</body>
+</html>
+
